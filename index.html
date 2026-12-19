@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="theme-color" content="#F59E0B" />
   <title>abata — Qiro'ati Quest</title>
-  <link rel="manifest" href="./manifest.json" />
+  <link rel="manifest" href="./manifest.json?v=1.2" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=1.1" />
+  <link rel="stylesheet" href="./style.css?v=1.2" />
 </head>
 <body>
   <div class="app-frame">
 
-    <!-- ==================== 1. MENU AWAL (1 TOMBOL: MAIN) ==================== -->
+    <!-- ==================== 1. MENU AWAL (1 TOMBOL: MAIN + CHECK UPDATE) ==================== -->
     <section id="screen-title" class="screen-view active">
-      <!-- Decorative Canyon / Floating Island SVG Backdrop -->
       <svg viewBox="0 0 400 720" preserveAspectRatio="none" class="pointer-events-none" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;">
         <ellipse cx="90" cy="110" rx="55" ry="18" fill="rgba(255,255,255,0.65)" />
         <ellipse cx="315" cy="150" rx="64" ry="20" fill="rgba(255,255,255,0.55)" />
@@ -26,6 +28,18 @@
         <polygon points="20,460 115,435 135,485 35,505" fill="#65A30D" />
         <polygon points="265,450 375,425 390,480 280,495" fill="#4D7C0F" />
       </svg>
+
+      <!-- Top Version & Check Update Bar -->
+      <div class="title-top-bar">
+        <div class="ver-pill">
+          <span class="status-dot"></span>
+          <span id="titleVerBadgeText">v1.2 • Engine Aktif</span>
+        </div>
+        <button type="button" class="btn-3d btn-check-update-top" onclick="openUpdateCheckModal()">
+          <span>🔄</span>
+          <span>Check Update</span>
+        </button>
+      </div>
 
       <div class="title-logo-card">
         <div id="titleMascotSlot" style="margin-bottom:-16px;position:relative;z-index:5;"></div>
@@ -45,10 +59,9 @@
       </div>
     </section>
 
-    <!-- ==================== 2. PETA STEP-BY-STEP (NO BOTTOM BAR) ==================== -->
+    <!-- ==================== 2. PETA STEP-BY-STEP ==================== -->
     <section id="screen-map" class="screen-view">
       <div id="mapCanvasArea" class="map-canvas-wrap">
-        <!-- Top Floating HUD -->
         <div class="map-top-hud">
           <button type="button" class="btn-3d hud-gear-btn" onclick="openModal('settingsModal')" aria-label="Pengaturan">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none">
@@ -71,27 +84,21 @@
           </div>
         </div>
 
-        <!-- Active Jilid & World Pill -->
         <div style="position:relative;z-index:30;text-align:center;margin-top:2px;">
           <span id="mapActiveJilidBadge" style="display:inline-block;background:rgba(255,251,235,0.92);border:2px solid #78350F;border-radius:999px;padding:4px 14px;font-size:12px;font-weight:900;color:#78350F;">
             Jilid 1 • Pulau Tropis
           </span>
         </div>
 
-        <!-- Winding Path, River & Wooden Bridge SVG -->
         <svg viewBox="0 0 380 500" preserveAspectRatio="none" class="pointer-events-none" style="position:absolute;inset:0;width:100%;height:100%;z-index:5;">
-          <!-- River -->
           <path d="M-20,165 Q140,145 210,195 T400,225 L400,260 Q240,245 180,210 T-20,195 Z" fill="#38BDF8" opacity="0.88" />
-          <!-- Winding Sandy Road -->
           <path d="M110,445 Q240,425 265,375 Q285,320 140,295 Q75,275 185,205 Q275,155 150,115 Q95,95 215,65"
             fill="none" stroke="#D97706" stroke-width="38" stroke-linecap="round" />
           <path d="M110,445 Q240,425 265,375 Q285,320 140,295 Q75,275 185,205 Q275,155 150,115 Q95,95 215,65"
             fill="none" stroke="#FEF3C7" stroke-width="28" stroke-linecap="round" />
-          <!-- Wooden Bridge across River -->
           <rect x="148" y="182" width="66" height="44" rx="6" transform="rotate(-24 181 204)" fill="#92400E" stroke="#451A03" stroke-width="3" />
         </svg>
 
-        <!-- 6 Step-by-Step Page Nodes Aligned Along Path -->
         <button id="mapNode1" type="button" class="map-node-btn current" style="left:30%;top:87%;" onclick="openPageLesson(1)">
           <span class="node-stars">📍</span>1
         </button>
@@ -111,14 +118,12 @@
           <span class="node-stars">🔒</span>6
         </button>
 
-        <!-- Floating GET IT Quick Drill Button -->
         <button type="button" class="btn-3d get-it-btn" onclick="openQuickDrill()">
           <div style="font-size:22px;line-height:1;">💎</div>
           <span class="get-it-badge">GET IT</span>
         </button>
       </div>
 
-      <!-- 5 Wood Dock Buttons Integrated Directly at Base of Map -->
       <div class="map-wood-dock">
         <button type="button" class="btn-3d dock-wood-btn" onclick="switchScreen('screen-worlds')">
           <span style="font-size:18px;">🔨</span>
@@ -213,7 +218,6 @@
             </div>
           </div>
 
-          <!-- Weekly Bar Chart -->
           <div style="display:flex;align-items:flex-end;justify-content:space-between;height:120px;padding:0 8px;">
             <div style="text-align:center;"><div style="width:22px;height:68px;background:#F59E0B;border-radius:99px;"></div><div style="font-size:11px;font-weight:800;margin-top:4px;">Min</div></div>
             <div style="text-align:center;"><div style="width:22px;height:46px;background:#9A3412;border-radius:99px;"></div><div style="font-size:11px;font-weight:800;margin-top:4px;">Sen</div></div>
@@ -348,17 +352,18 @@
           <h3 style="font-size:18px;font-weight:900;">Pengaturan</h3>
           <button type="button" class="btn-close-x" onclick="closeModal('settingsModal')">×</button>
         </div>
-        <div style="background:#FFFBEB;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:12px;">
-          <strong>Akun Aktif:</strong> <span id="settingsAccountLabel">Sahabat</span>
+        <div style="background:#FFFBEB;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:12px;display:flex;justify-content:space-between;align-items:center;">
+          <span><strong>Akun:</strong> <span id="settingsAccountLabel">Sahabat</span></span>
+          <span id="settingsVerTag" style="background:#10B981;color:#FFF;padding:2px 8px;border-radius:999px;font-weight:900;">v1.2</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <button type="button" class="btn-3d" onclick="playQiroatiAudio('بِسْمِ اللّٰهِ', 2); showToast('Tes suara Qiro\'ati berhasil!')"
+          <button type="button" class="btn-3d" onclick="playQiroatiAudio('بِسْمِ اللّٰهِ', 2); showToast('Tes suara Qiro'ati berhasil!')"
             style="padding:11px;border-radius:12px;background:#FEF3C7;border:2px solid #F59E0B;font-size:13px;">
             🔊 Uji Suara Bacaan Arab
           </button>
-          <button type="button" class="btn-3d" onclick="forceCheckPwaUpdate()"
+          <button type="button" class="btn-3d" onclick="closeModal('settingsModal'); openUpdateCheckModal();"
             style="padding:11px;border-radius:12px;background:#EFF6FF;border:2px solid #3B82F6;color:#1D4ED8;font-size:13px;">
-            ❗ Cek Pembaruan Aplikasi (v1.0)
+            🔄 Check Update & Status Versi
           </button>
           <button type="button" class="btn-3d" onclick="closeModal('settingsModal'); openModal('guideModal');"
             style="padding:11px;border-radius:12px;background:#F3E8FF;border:2px solid #9333EA;color:#6B21A8;font-size:13px;">
@@ -372,7 +377,45 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL 3: PARENT GATE ISI KOIN ==================== -->
+    <!-- ==================== MODAL 3: CHECK UPDATE & DIAGNOSTIK ==================== -->
+    <div id="updateCheckModal" class="modal-backdrop">
+      <div class="card-box" style="width:100%;max-width:370px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="font-size:17px;font-weight:900;">🔄 Check Update & Status</h3>
+          <button type="button" class="btn-close-x" onclick="closeModal('updateCheckModal')">×</button>
+        </div>
+
+        <div id="updDiagStatus" style="background:#FFFBEB;border:2px solid #FDE68A;border-radius:12px;padding:10px;font-size:12px;font-weight:800;color:#059669;margin-bottom:10px;">
+          Memeriksa versi aplikasi...
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;background:#F9FAFB;padding:12px;border-radius:14px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:#6B7280;">Versi Terpasang:</span>
+            <strong id="updLocalVer">v1.2</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:#6B7280;">Versi di Server:</span>
+            <strong id="updServerVer">Memeriksa...</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:#6B7280;">Status Game Engine:</span>
+            <strong id="updEngineState" style="color:#059669;">AKTIF ✓</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:#6B7280;">Cache Offline (PWA):</span>
+            <strong id="updSwState">Aktif</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn-3d" onclick="hardReloadLatestVersion()"
+          style="width:100%;padding:12px;border-radius:14px;background:#2563EB;color:#FFF;font-size:13px;box-shadow:0 4px 0 #1E40AF;">
+          Paksa Muat Ulang Versi Terbaru ⚡
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 4: PARENT GATE ISI KOIN ==================== -->
     <div id="coinModal" class="modal-backdrop">
       <div class="card-box" style="width:100%;max-width:360px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -392,7 +435,7 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL 4: PILIH JILID QIRO'ATI ==================== -->
+    <!-- ==================== MODAL 5: PILIH JILID QIRO'ATI ==================== -->
     <div id="jilidModal" class="modal-backdrop">
       <div class="card-box" style="width:100%;max-width:360px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -413,7 +456,7 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL 5: PEMILIHAN KARAKTER (REFERENSI VIDEO) ==================== -->
+    <!-- ==================== MODAL 6: PEMILIHAN KARAKTER ==================== -->
     <div id="coachModal" class="modal-backdrop" style="background:#FFFFFF;padding:0;">
       <div style="width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px 28px;">
         <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -444,7 +487,7 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL 6: GET IT (LATIHAN KILAT KETUKAN) ==================== -->
+    <!-- ==================== MODAL 7: GET IT (LATIHAN KILAT KETUKAN) ==================== -->
     <div id="quickDrillModal" class="modal-backdrop">
       <div class="card-box" style="width:100%;max-width:360px;text-align:center;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -469,7 +512,7 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL 7: SELEBRASI HALAMAN TUNTAS ==================== -->
+    <!-- ==================== MODAL 8: SELEBRASI HALAMAN TUNTAS ==================== -->
     <div id="celebrationModal" class="modal-backdrop">
       <div class="card-box" style="width:100%;max-width:340px;text-align:center;">
         <div style="font-size:48px;margin-bottom:6px;">🏆</div>
@@ -482,7 +525,7 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL 8: PANDUAN ORANG TUA ==================== -->
+    <!-- ==================== MODAL 9: PANDUAN ORANG TUA ==================== -->
     <div id="guideModal" class="modal-backdrop">
       <div class="card-box" style="width:100%;max-width:360px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -503,6 +546,6 @@
     </div>
 
   </div>
-  <script src="./app.js?v=1.1"></script>
+  <script src="./app.js?v=1.2"></script>
 </body>
 </html>

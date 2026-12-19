@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abata-qiroati-v1.0';
+const CACHE_NAME = 'abata-qiroati-v1.2';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -33,36 +33,22 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Network First for Supabase / external dynamic APIs
-  if (url.hostname.includes('supabase.co') || url.pathname.includes('/rest/v1/')) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-          return res;
-        })
-        .catch(() => caches.match(req))
-    );
-    return;
-  }
-
-  // Cache First for local static assets
+  // Network-first strategy so code updates are fetched immediately when online
   event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
+    fetch(req)
+      .then((res) => {
         if (res && res.status === 200 && url.origin === self.location.origin) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
         }
         return res;
-      }).catch(() => {
-        if (req.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-      });
-    })
+      })
+      .catch(() =>
+        caches.match(req).then((cached) => {
+          if (cached) return cached;
+          if (req.mode === 'navigate') return caches.match('./index.html');
+        })
+      )
   );
 });
 

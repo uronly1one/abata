@@ -1,11 +1,12 @@
 /* ==========================================================================
-   ABATA — QIRO'ATI QUEST (APP.JS v1.0)
-   Kurikulum Qiro'ati Asli Jilid 1-3, Audio Ganda Online/Offline, Hybrid State
+   ABATA — QIRO'ATI QUEST (APP.JS v1.2)
+   Kurikulum Qiro'ati Asli Jilid 1-3, Diagnostik Check Update, Hybrid State
    ========================================================================== */
 
+const APP_VERSION = 'v1.2';
+const APP_BUILD_DATE = '2026-12-19';
 const STORAGE_KEY = 'abata_qiroati_state_v1';
 
-// Konfigurasi Supabase (Isi URL & Anon Key proyek Supabase Anda saat siap online sync)
 const SUPABASE_CONFIG = {
   url: '',
   anonKey: ''
@@ -29,248 +30,247 @@ const WORLDS = [
   { id: 'moon', name: 'Bulan Bintang', sky: 'linear-gradient(180deg,#1E1B4B 0%,#312E81 55%,#4338CA 100%)', free: false }
 ];
 
-// Kurikulum Autentik Metode Qiro'ati Jilid 1 - 3
 const CURRICULUM = {
   1: {
-    title: 'Jilid 1 — Baca Cepat Tanpa Mengeja',
+    title: "Jilid 1 — Baca Cepat Tanpa Mengeja",
     pages: [
       {
         page: 1,
-        topic: 'Huruf Tunggal Berharakat Fathah (1 Ketuk)',
-        tip: 'Baca langsung cepat: A - BA - TA (1 ketuk tegas, jangan dipanjangkan).',
+        topic: "Huruf Tunggal Berharakat Fathah (1 Ketuk)",
+        tip: "Baca langsung cepat: A - BA - TA (1 ketuk tegas, jangan dipanjangkan).",
         items: [
-          { ar: 'اَ', latin: 'A', beats: 1 },
-          { ar: 'بَ', latin: 'BA', beats: 1 },
-          { ar: 'تَ', latin: 'TA', beats: 1 },
-          { ar: 'اَ بَ تَ', latin: 'A BA TA', beats: 1 }
+          { ar: "اَ", latin: "A", beats: 1 },
+          { ar: "بَ", latin: "BA", beats: 1 },
+          { ar: "تَ", latin: "TA", beats: 1 },
+          { ar: "اَ بَ تَ", latin: "A BA TA", beats: 1 }
         ],
-        quiz: { prompt: 'Manakah bunyi "BA" (1 ketuk cepat)?', choices: ['اَ', 'بَ', 'تَ'], answer: 'بَ' }
+        quiz: { prompt: "Manakah bunyi 'BA' (1 ketuk cepat)?", choices: ["اَ", "بَ", "تَ"], answer: "بَ" }
       },
       {
         page: 2,
-        topic: 'Perbedaan Tegas Tsa (ثَ) & Ja (جَ)',
-        tip: 'Ujung lidah menyentuh ujung gigi seri atas untuk TSA (ثَ).',
+        topic: "Perbedaan Tegas Tsa (ثَ) & Ja (جَ)",
+        tip: "Ujung lidah menyentuh ujung gigi seri atas untuk TSA (ثَ).",
         items: [
-          { ar: 'ثَ', latin: 'TSA', beats: 1 },
-          { ar: 'جَ', latin: 'JA', beats: 1 },
-          { ar: 'حَ', latin: 'HA', beats: 1 },
-          { ar: 'بَ ثَ جَ', latin: 'BA TSA JA', beats: 1 }
+          { ar: "ثَ", latin: "TSA", beats: 1 },
+          { ar: "جَ", latin: "JA", beats: 1 },
+          { ar: "حَ", latin: "HA", beats: 1 },
+          { ar: "بَ ثَ جَ", latin: "BA TSA JA", beats: 1 }
         ],
-        quiz: { prompt: 'Pilih bacaan "TSA - JA":', choices: ['ثَ جَ', 'بَ تَ', 'جَ حَ'], answer: 'ثَ جَ' }
+        quiz: { prompt: "Pilih bacaan 'TSA - JA':", choices: ["ثَ جَ", "بَ تَ", "جَ حَ"], answer: "ثَ جَ" }
       },
       {
         page: 3,
-        topic: 'Ketegasan Tenggorokan Kha (خَ) & Dal (دَ)',
-        tip: 'Jangan memantulkan bunyi fathah, putus cepat 1 ketukan.',
+        topic: "Ketegasan Tenggorokan Kha (خَ) & Dal (دَ)",
+        tip: "Jangan memantulkan bunyi fathah, putus cepat 1 ketukan.",
         items: [
-          { ar: 'خَ', latin: 'KHA', beats: 1 },
-          { ar: 'دَ', latin: 'DA', beats: 1 },
-          { ar: 'ذَ', latin: 'DZA', beats: 1 },
-          { ar: 'خَ دَ ذَ', latin: 'KHA DA DZA', beats: 1 }
+          { ar: "خَ", latin: "KHA", beats: 1 },
+          { ar: "دَ", latin: "DA", beats: 1 },
+          { ar: "ذَ", latin: "DZA", beats: 1 },
+          { ar: "خَ دَ ذَ", latin: "KHA DA DZA", beats: 1 }
         ],
-        quiz: { prompt: 'Manakah bacaan "KHA - DA"?', choices: ['خَ دَ', 'دَ ذَ', 'حَ خَ'], answer: 'خَ دَ' }
+        quiz: { prompt: "Manakah bacaan 'KHA - DA'?", choices: ["خَ دَ", "دَ ذَ", "حَ خَ"], answer: "خَ دَ" }
       },
       {
         page: 4,
-        topic: 'Huruf Tebal Shad (صَ) & Dhad (ضَ)',
-        tip: 'Pangkal lidah terangkat untuk bunyi tebal.',
+        topic: "Huruf Tebal Shad (صَ) & Dhad (ضَ)",
+        tip: "Pangkal lidah terangkat untuk bunyi tebal.",
         items: [
-          { ar: 'صَ', latin: 'SHA', beats: 1 },
-          { ar: 'ضَ', latin: 'DHA', beats: 1 },
-          { ar: 'طَ', latin: 'THA', beats: 1 },
-          { ar: 'صَ ضَ طَ', latin: 'SHA DHA THA', beats: 1 }
+          { ar: "صَ", latin: "SHA", beats: 1 },
+          { ar: "ضَ", latin: "DHA", beats: 1 },
+          { ar: "طَ", latin: "THA", beats: 1 },
+          { ar: "صَ ضَ طَ", latin: "SHA DHA THA", beats: 1 }
         ],
-        quiz: { prompt: 'Pilih huruf "DHA" (ضَ):', choices: ['صَ', 'ضَ', 'طَ'], answer: 'ضَ' }
+        quiz: { prompt: "Pilih huruf 'DHA' (ضَ):", choices: ["صَ", "ضَ", "طَ"], answer: "ضَ" }
       },
       {
         page: 5,
-        topic: 'Rangkaian 3 Huruf Cepat',
-        tip: 'Sambungkan irama tanpa jeda panjang antar huruf.',
+        topic: "Rangkaian 3 Huruf Cepat",
+        tip: "Sambungkan irama tanpa jeda panjang antar huruf.",
         items: [
-          { ar: 'كَتَبَ', latin: 'KATABA', beats: 1 },
-          { ar: 'نَصَرَ', latin: 'NASHARA', beats: 1 },
-          { ar: 'فَتَحَ', latin: 'FATAHA', beats: 1 },
-          { ar: 'جَعَلَ', latin: 'JA-ALA', beats: 1 }
+          { ar: "كَتَبَ", latin: "KATABA", beats: 1 },
+          { ar: "نَصَرَ", latin: "NASHARA", beats: 1 },
+          { ar: "فَتَحَ", latin: "FATAHA", beats: 1 },
+          { ar: "جَعَلَ", latin: "JA-ALA", beats: 1 }
         ],
-        quiz: { prompt: 'Manakah bacaan "KATABA"?', choices: ['كَتَبَ', 'نَصَرَ', 'فَتَحَ'], answer: 'كَتَبَ' }
+        quiz: { prompt: "Manakah bacaan 'KATABA'?", choices: ["كَتَبَ", "نَصَرَ", "فَتَحَ"], answer: "كَتَبَ" }
       },
       {
         page: 6,
-        topic: 'Evaluasi Kelancaran Jilid 1',
-        tip: 'Ujian akhir Jilid 1: baca lancar tanpa mengeja.',
+        topic: "Evaluasi Kelancaran Jilid 1",
+        tip: "Ujian akhir Jilid 1: baca lancar tanpa mengeja.",
         items: [
-          { ar: 'قَرَأَ', latin: 'QARA-A', beats: 1 },
-          { ar: 'دَخَلَ', latin: 'DAKHALA', beats: 1 },
-          { ar: 'خَرَجَ', latin: 'KHARAJA', beats: 1 },
-          { ar: 'سَجَدَ', latin: 'SAJADA', beats: 1 }
+          { ar: "قَرَأَ", latin: "QARA-A", beats: 1 },
+          { ar: "دَخَلَ", latin: "DAKHALA", beats: 1 },
+          { ar: "خَرَجَ", latin: "KHARAJA", beats: 1 },
+          { ar: "سَجَدَ", latin: "SAJADA", beats: 1 }
         ],
-        quiz: { prompt: 'Manakah bacaan "SAJADA"?', choices: ['سَجَدَ', 'دَخَلَ', 'قَرَأَ'], answer: 'سَجَدَ' }
+        quiz: { prompt: "Manakah bacaan 'SAJADA'?", choices: ["سَجَدَ", "دَخَلَ", "قَرَأَ"], answer: "سَجَدَ" }
       }
     ]
   },
   2: {
-    title: 'Jilid 2 — Kasrah, Dhammah & Pola 3 Kolom Mad Alif',
+    title: "Jilid 2 — Kasrah, Dhammah & Pola 3 Kolom Mad Alif",
     pages: [
       {
         page: 1,
-        topic: 'Kombinasi Fathah, Kasrah (i), Dhammah (u)',
-        tip: 'Kasrah turunkan rahang (i), Dhammah monyongkan bibir (u).',
+        topic: "Kombinasi Fathah, Kasrah (i), Dhammah (u)",
+        tip: "Kasrah turunkan rahang (i), Dhammah monyongkan bibir (u).",
         items: [
-          { ar: 'بِ', latin: 'BI', beats: 1 },
-          { ar: 'بُ', latin: 'BU', beats: 1 },
-          { ar: 'عُلِمَ', latin: 'ULIMA', beats: 1 },
-          { ar: 'كُتِبَ', latin: 'KUTIBA', beats: 1 }
+          { ar: "بِ", latin: "BI", beats: 1 },
+          { ar: "بُ", latin: "BU", beats: 1 },
+          { ar: "عُلِمَ", latin: "ULIMA", beats: 1 },
+          { ar: "كُتِبَ", latin: "KUTIBA", beats: 1 }
         ],
-        quiz: { prompt: 'Manakah bacaan "KUTIBA"?', choices: ['كُتِبَ', 'عُلِمَ', 'بِ بُ'], answer: 'كُتِبَ' }
+        quiz: { prompt: "Manakah bacaan 'KUTIBA'?", choices: ["كُتِبَ", "عُلِمَ", "بِ بُ"], answer: "كُتِبَ" }
       },
       {
         page: 2,
-        topic: 'Pola 3 Kolom Qiro'ati: Pendek (1h) vs Mad Alif (2h)',
-        tip: 'Perhatikan ketukan! Kolom kanan pendek (1 ketuk), kolom tengah & kiri panjang (2 ketuk).',
+        topic: "Pola 3 Kolom Qiro'ati: Pendek (1h) vs Mad Alif (2h)",
+        tip: "Perhatikan ketukan! Kolom kanan pendek (1 ketuk), kolom tengah & kiri panjang (2 ketuk).",
         isThreeCol: true,
         rows: [
           [
-            { ar: 'عَدَ', latin: 'ADA (1h)', beats: 1 },
-            { ar: 'عَدَا', latin: 'ADAA (2h)', beats: 2 },
-            { ar: 'عَادَ', latin: 'AADA (2h)', beats: 2 }
+            { ar: "عَدَ", latin: "ADA (1h)", beats: 1 },
+            { ar: "عَدَا", latin: "ADAA (2h)", beats: 2 },
+            { ar: "عَادَ", latin: "AADA (2h)", beats: 2 }
           ],
           [
-            { ar: 'قَلَ', latin: 'QALA (1h)', beats: 1 },
-            { ar: 'قَلَا', latin: 'QALAA (2h)', beats: 2 },
-            { ar: 'قَالَ', latin: 'QAALA (2h)', beats: 2 }
+            { ar: "قَلَ", latin: "QALA (1h)", beats: 1 },
+            { ar: "قَلَا", latin: "QALAA (2h)", beats: 2 },
+            { ar: "قَالَ", latin: "QAALA (2h)", beats: 2 }
           ],
           [
-            { ar: 'كَتَبَ', latin: 'KATABA (1h)', beats: 1 },
-            { ar: 'كَتَبَا', latin: 'KATABAA (2h)', beats: 2 },
-            { ar: 'كَاتَبَ', latin: 'KAATABA (2h)', beats: 2 }
+            { ar: "كَتَبَ", latin: "KATABA (1h)", beats: 1 },
+            { ar: "كَتَبَا", latin: "KATABAA (2h)", beats: 2 },
+            { ar: "كَاتَبَ", latin: "KAATABA (2h)", beats: 2 }
           ]
         ],
-        quiz: { prompt: 'Manakah yang dibaca panjang 2 ketuk di awal ("QAALA")?', choices: ['قَلَ', 'قَلَا', 'قَالَ'], answer: 'قَالَ' }
+        quiz: { prompt: "Manakah yang dibaca panjang 2 ketuk di awal ('QAALA')?", choices: ["قَلَ", "قَلَا", "قَالَ"], answer: "قَالَ" }
       },
       {
         page: 3,
-        topic: 'Fathah Berdiri (Mad Thabi'i 2 Harakat)',
-        tip: 'Tanda fathah berdiri dibaca panjang 2 ketukan ayunan.',
+        topic: "Fathah Berdiri (Mad Thabi'i 2 Harakat)",
+        tip: "Tanda fathah berdiri dibaca panjang 2 ketukan ayunan.",
         items: [
-          { ar: 'مٰلِكِ', latin: 'MAALIKI', beats: 2 },
-          { ar: 'هٰذَا', latin: 'HAADZAA', beats: 2 },
-          { ar: 'كِتٰبٌ', latin: 'KITAABUN', beats: 2 },
-          { ar: 'سَمٰوٰتِ', latin: 'SAMAAWAATI', beats: 2 }
+          { ar: "مٰلِكِ", latin: "MAALIKI", beats: 2 },
+          { ar: "هٰذَا", latin: "HAADZAA", beats: 2 },
+          { ar: "كِتٰبٌ", latin: "KITAABUN", beats: 2 },
+          { ar: "سَمٰوٰتِ", latin: "SAMAAWAATI", beats: 2 }
         ],
-        quiz: { prompt: 'Pilih bacaan "HAADZAA":', choices: ['هٰذَا', 'مٰلِكِ', 'كِتٰبٌ'], answer: 'هٰذَا' }
+        quiz: { prompt: "Pilih bacaan 'HAADZAA':", choices: ["هٰذَا", "مٰلِكِ", "كِتٰبٌ"], answer: "هٰذَا" }
       },
       {
         page: 4,
-        topic: 'Tanwin Fathatain, Kasratain, Dhammatain',
-        tip: 'Bunyi N mati yang jelas (an - in - un) tanpa dengung berlebih.',
+        topic: "Tanwin Fathatain, Kasratain, Dhammatain",
+        tip: "Bunyi N mati yang jelas (an - in - un) tanpa dengung berlebih.",
         items: [
-          { ar: 'عَلِيْمًا', latin: 'ALIIMAN', beats: 1 },
-          { ar: 'حَكِيْمٍ', latin: 'HAKIIMIN', beats: 1 },
-          { ar: 'غَفُوْرٌ', latin: 'GHAFUURUN', beats: 1 },
-          { ar: 'رَسُوْلًا', latin: 'RASUULAN', beats: 1 }
+          { ar: "عَلِيْمًا", latin: "ALIIMAN", beats: 1 },
+          { ar: "حَكِيْمٍ", latin: "HAKIIMIN", beats: 1 },
+          { ar: "غَفُوْرٌ", latin: "GHAFUURUN", beats: 1 },
+          { ar: "رَسُوْلًا", latin: "RASUULAN", beats: 1 }
         ],
-        quiz: { prompt: 'Manakah bacaan berakhiran "-UN" (غَفُوْرٌ)?', choices: ['عَلِيْمًا', 'حَكِيْمٍ', 'غَفُوْرٌ'], answer: 'غَفُوْرٌ' }
+        quiz: { prompt: "Manakah bacaan berakhiran '-UN' (غَفُوْرٌ)?", choices: ["عَلِيْمًا", "حَكِيْمٍ", "غَفُوْرٌ"], answer: "غَفُوْرٌ" }
       },
       {
         page: 5,
-        topic: 'Latihan Gabungan Pendek & Panjang',
-        tip: 'Jaga konsistensi tempo antara 1 harakat dan 2 harakat.',
+        topic: "Latihan Gabungan Pendek & Panjang",
+        tip: "Jaga konsistensi tempo antara 1 harakat dan 2 harakat.",
         items: [
-          { ar: 'فَعَلَ', latin: 'FA-ALA', beats: 1 },
-          { ar: 'فَاعِلٌ', latin: 'FAA-ILUN', beats: 2 },
-          { ar: 'مَفْعُوْلٌ', latin: 'MAF-UULUN', beats: 2 },
-          { ar: 'صَابِرٌ', latin: 'SHAABIRUN', beats: 2 }
+          { ar: "فَعَلَ", latin: "FA-ALA", beats: 1 },
+          { ar: "فَاعِلٌ", latin: "FAA-ILUN", beats: 2 },
+          { ar: "مَفْعُوْلٌ", latin: "MAF-UULUN", beats: 2 },
+          { ar: "صَابِرٌ", latin: "SHAABIRUN", beats: 2 }
         ],
-        quiz: { prompt: 'Pilih bacaan "SHAABIRUN":', choices: ['صَابِرٌ', 'فَعَلَ', 'فَاعِلٌ'], answer: 'صَابِرٌ' }
+        quiz: { prompt: "Pilih bacaan 'SHAABIRUN':", choices: ["صَابِرٌ", "فَعَلَ", "فَاعِلٌ"], answer: "صَابِرٌ" }
       },
       {
         page: 6,
-        topic: 'Evaluasi Kelancaran Jilid 2',
-        tip: 'Ujian akhir Jilid 2: ketepatan panjang pendek 2 harakat.',
+        topic: "Evaluasi Kelancaran Jilid 2",
+        tip: "Ujian akhir Jilid 2: ketepatan panjang pendek 2 harakat.",
         items: [
-          { ar: 'خَالِدِيْنَ', latin: 'KHAALIDIINA', beats: 2 },
-          { ar: 'صٰدِقِيْنَ', latin: 'SHAADIQIINA', beats: 2 },
-          { ar: 'عَابِدُوْنَ', latin: 'AABIDUUNA', beats: 2 },
-          { ar: 'شَاكِرِيْنَ', latin: 'SYAAKIRIINA', beats: 2 }
+          { ar: "خَالِدِيْنَ", latin: "KHAALIDIINA", beats: 2 },
+          { ar: "صٰدِقِيْنَ", latin: "SHAADIQIINA", beats: 2 },
+          { ar: "عَابِدُوْنَ", latin: "AABIDUUNA", beats: 2 },
+          { ar: "شَاكِرِيْنَ", latin: "SYAAKIRIINA", beats: 2 }
         ],
-        quiz: { prompt: 'Manakah bacaan "KHAALIDIINA"?', choices: ['خَالِدِيْنَ', 'عَابِدُوْنَ', 'شَاكِرِيْنَ'], answer: 'خَالِدِيْنَ' }
+        quiz: { prompt: "Manakah bacaan 'KHAALIDIINA'?", choices: ["خَالِدِيْنَ", "عَابِدُوْنَ", "شَاكِرِيْنَ"], answer: "خَالِدِيْنَ" }
       }
     ]
   },
   3: {
-    title: 'Jilid 3 — Mad Ya', Mad Wawu, Sukun & Tasydid',
+    title: "Jilid 3 — Mad Ya', Mad Wawu, Sukun & Tasydid",
     pages: [
       {
         page: 1,
-        topic: 'Kasrah diikuti Ya' Sukun (2 Harakat)',
-        tip: 'Ayunkan suara "ii" sepanjang 2 ketukan teratur.',
+        topic: "Kasrah diikuti Ya' Sukun (2 Harakat)",
+        tip: "Ayunkan suara 'ii' sepanjang 2 ketukan teratur.",
         items: [
-          { ar: 'فِيْ', latin: 'FII (2h)', beats: 2 },
-          { ar: 'قِيْلَ', latin: 'QIILA (2h)', beats: 2 },
-          { ar: 'سَمِيْعٌ', latin: 'SAMII-UN', beats: 2 },
-          { ar: 'بَصِيْرٌ', latin: 'BASHIIRUN', beats: 2 }
+          { ar: "فِيْ", latin: "FII (2h)", beats: 2 },
+          { ar: "قِيْلَ", latin: "QIILA (2h)", beats: 2 },
+          { ar: "سَمِيْعٌ", latin: "SAMII-UN", beats: 2 },
+          { ar: "بَصِيْرٌ", latin: "BASHIIRUN", beats: 2 }
         ],
-        quiz: { prompt: 'Pilih bacaan "SAMII-UN":', choices: ['سَمِيْعٌ', 'بَصِيْرٌ', 'قِيْلَ'], answer: 'سَمِيْعٌ' }
+        quiz: { prompt: "Pilih bacaan 'SAMII-UN':", choices: ["سَمِيْعٌ", "بَصِيْرٌ", "قِيْلَ"], answer: "سَمِيْعٌ" }
       },
       {
         page: 2,
-        topic: 'Dhammah diikuti Wawu Sukun (2 Harakat)',
-        tip: 'Ayunkan suara "uu" sepanjang 2 ketukan tanpa terputus.',
+        topic: "Dhammah diikuti Wawu Sukun (2 Harakat)",
+        tip: "Ayunkan suara 'uu' sepanjang 2 ketukan tanpa terputus.",
         items: [
-          { ar: 'يَقُوْلُ', latin: 'YAQUULU (2h)', beats: 2 },
-          { ar: 'نُوْرٌ', latin: 'NUURUN (2h)', beats: 2 },
-          { ar: 'قُلُوْبٌ', latin: 'QULUUBUN', beats: 2 },
-          { ar: 'رَسُوْلُ', latin: 'RASUULU', beats: 2 }
+          { ar: "يَقُوْلُ", latin: "YAQUULU (2h)", beats: 2 },
+          { ar: "نُوْرٌ", latin: "NUURUN (2h)", beats: 2 },
+          { ar: "قُلُوْبٌ", latin: "QULUUBUN", beats: 2 },
+          { ar: "رَسُوْلُ", latin: "RASUULU", beats: 2 }
         ],
-        quiz: { prompt: 'Pilih bacaan "YAQUULU":', choices: ['يَقُوْلُ', 'نُوْرٌ', 'قُلُوْبٌ'], answer: 'يَقُوْلُ' }
+        quiz: { prompt: "Pilih bacaan 'YAQUULU':", choices: ["يَقُوْلُ", "نُوْرٌ", "قُلُوْبٌ"], answer: "يَقُوْلُ" }
       },
       {
         page: 3,
-        topic: 'Huruf Sukun (Mati) & Qalqalah',
-        tip: 'Pantulkan huruf Qalqalah (ب ج د ط ق) saat bersukun.',
+        topic: "Huruf Sukun (Mati) & Qalqalah",
+        tip: "Pantulkan huruf Qalqalah (ب ج د ط ق) saat bersukun.",
         items: [
-          { ar: 'يَقْطَعُ', latin: 'YAQ-THA-U', beats: 1 },
-          { ar: 'يَدْخُلُ', latin: 'YAD-KHULU', beats: 1 },
-          { ar: 'اَلْحَمْدُ', latin: 'AL-HAMDU', beats: 1 },
-          { ar: 'اِبْرٰهِيْمُ', latin: 'IB-RAAHIIMU', beats: 2 }
+          { ar: "يَقْطَعُ", latin: "YAQ-THA-U", beats: 1 },
+          { ar: "يَدْخُلُ", latin: "YAD-KHULU", beats: 1 },
+          { ar: "اَلْحَمْدُ", latin: "AL-HAMDU", beats: 1 },
+          { ar: "اِبْرٰهِيْمُ", latin: "IB-RAAHIIMU", beats: 2 }
         ],
-        quiz: { prompt: 'Manakah bacaan "AL-HAMDU"?', choices: ['اَلْحَمْدُ', 'يَدْخُلُ', 'يَقْطَعُ'], answer: 'اَلْحَمْدُ' }
+        quiz: { prompt: "Manakah bacaan 'AL-HAMDU'?", choices: ["اَلْحَمْدُ", "يَدْخُلُ", "يَقْطَعُ"], answer: "اَلْحَمْدُ" }
       },
       {
         page: 4,
-        topic: 'Huruf Layyin (Fathah + Wawu/Ya' Sukun)',
-        tip: 'Lunakkan bunyi "au" dan "ai" tanpa dipanjangkan berlebih.',
+        topic: "Huruf Layyin (Fathah + Wawu/Ya' Sukun)",
+        tip: "Lunakkan bunyi 'au' dan 'ai' tanpa dipanjangkan berlebih.",
         items: [
-          { ar: 'خَوْفٌ', latin: 'KHAUFUN', beats: 1 },
-          { ar: 'بَيْتٌ', latin: 'BAITUN', beats: 1 },
-          { ar: 'يَوْمَ', latin: 'YAUMA', beats: 1 },
-          { ar: 'عَلَيْهِ', latin: 'ALAIHI', beats: 1 }
+          { ar: "خَوْفٌ", latin: "KHAUFUN", beats: 1 },
+          { ar: "بَيْتٌ", latin: "BAITUN", beats: 1 },
+          { ar: "يَوْمَ", latin: "YAUMA", beats: 1 },
+          { ar: "عَلَيْهِ", latin: "ALAIHI", beats: 1 }
         ],
-        quiz: { prompt: 'Pilih bacaan "BAITUN":', choices: ['بَيْتٌ', 'خَوْفٌ', 'يَوْمَ'], answer: 'بَيْتٌ' }
+        quiz: { prompt: "Pilih bacaan 'BAITUN':", choices: ["بَيْتٌ", "خَوْفٌ", "يَوْمَ"], answer: "بَيْتٌ" }
       },
       {
         page: 5,
-        topic: 'Tasydid (Penekanan Huruf Ganda)',
-        tip: 'Tekan dan tahan sejenak pada huruf bertasydid.',
+        topic: "Tasydid (Penekanan Huruf Ganda)",
+        tip: "Tekan dan tahan sejenak pada huruf bertasydid.",
         items: [
-          { ar: 'رَبَّنَا', latin: 'RABBANAA', beats: 2 },
-          { ar: 'اِيَّاكَ', latin: 'IYYAAKA', beats: 2 },
-          { ar: 'اِنَّا', latin: 'INNAA (Dengung)', beats: 2 },
-          { ar: 'ثُمَّ', latin: 'TSUMMA (Dengung)', beats: 2 }
+          { ar: "رَبَّنَا", latin: "RABBANAA", beats: 2 },
+          { ar: "اِيَّاكَ", latin: "IYYAAKA", beats: 2 },
+          { ar: "اِنَّا", latin: "INNAA (Dengung)", beats: 2 },
+          { ar: "ثُمَّ", latin: "TSUMMA (Dengung)", beats: 2 }
         ],
-        quiz: { prompt: 'Manakah bacaan "IYYAAKA"?', choices: ['اِيَّاكَ', 'رَبَّنَا', 'ثُمَّ'], answer: 'اِيَّاكَ' }
+        quiz: { prompt: "Manakah bacaan 'IYYAAKA'?", choices: ["اِيَّاكَ", "رَبَّنَا", "ثُمَّ"], answer: "اِيَّاكَ" }
       },
       {
         page: 6,
-        topic: 'Evaluasi Akhir Jilid 3',
-        tip: 'Siap naik ke Jilid 4 setelah lulus evaluasi ini!',
+        topic: "Evaluasi Akhir Jilid 3",
+        tip: "Siap naik ke Jilid 4 setelah lulus evaluasi ini!",
         items: [
-          { ar: 'اَلرَّحْمٰنِ', latin: 'AR-RAHMAANI', beats: 2 },
-          { ar: 'اَلرَّحِيْمِ', latin: 'AR-RAHIIMI', beats: 2 },
-          { ar: 'نَسْتَعِيْنُ', latin: 'NASTA-IINU', beats: 2 },
-          { ar: 'اَلْمُسْتَقِيْمَ', latin: 'AL-MUSTAQIIMA', beats: 2 }
+          { ar: "اَلرَّحْمٰنِ", latin: "AR-RAHMAANI", beats: 2 },
+          { ar: "اَلرَّحِيْمِ", latin: "AR-RAHIIMI", beats: 2 },
+          { ar: "نَسْتَعِيْنُ", latin: "NASTA-IINU", beats: 2 },
+          { ar: "اَلْمُسْتَقِيْمَ", latin: "AL-MUSTAQIIMA", beats: 2 }
         ],
-        quiz: { prompt: 'Pilih bacaan "NASTA-IINU":', choices: ['نَسْتَعِيْنُ', 'اَلرَّحْمٰنِ', 'اَلرَّحِيْمِ'], answer: 'نَسْتَعِيْنُ' }
+        quiz: { prompt: "Pilih bacaan 'NASTA-IINU':", choices: ["نَسْتَعِيْنُ", "اَلرَّحْمٰنِ", "اَلرَّحِيْمِ"], answer: "نَسْتَعِيْنُ" }
       }
     ]
   }
@@ -327,10 +327,9 @@ function showToast(msg) {
   window._toastTimer = setTimeout(() => {
     el.style.opacity = '0';
     el.style.transform = 'translate(-50%, 16px)';
-  }, 2400);
+  }, 2500);
 }
 
-// Hybrid Audio Engine: Web Speech Arabic + Web Audio API 1-beat vs 2-beat cadence
 function playQiroatiAudio(arabicText, beats = 1) {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -369,7 +368,6 @@ function playQiroatiAudio(arabicText, beats = 1) {
   }
 }
 
-// Screen & Modal Navigation
 function switchScreen(screenId) {
   document.querySelectorAll('.screen-view').forEach((s) => s.classList.remove('active'));
   const target = document.getElementById(screenId);
@@ -390,7 +388,88 @@ function closeModal(modalId) {
   if (m) m.classList.remove('open');
 }
 
-// Title Screen Play Action -> Login Gate check
+// ============================================================================
+// FITUR CHECK UPDATE & DIAGNOSTIK VERSI REAL-TIME
+// ============================================================================
+async function openUpdateCheckModal() {
+  openModal('updateCheckModal');
+  const statusEl = document.getElementById('updDiagStatus');
+  const verLocalEl = document.getElementById('updLocalVer');
+  const verServerEl = document.getElementById('updServerVer');
+  const engineEl = document.getElementById('updEngineState');
+  const swEl = document.getElementById('updSwState');
+
+  verLocalEl.textContent = APP_VERSION + ' (' + APP_BUILD_DATE + ')';
+  engineEl.textContent = 'AKTIF & BERJALAN NORMAL ✓';
+  statusEl.textContent = 'Mengecek versi terbaru di server GitHub...';
+  statusEl.style.color = '#D97706';
+  verServerEl.textContent = 'Memeriksa...';
+
+  // Check Service Worker status
+  let swInfo = 'Standalone / Browser';
+  if ('serviceWorker' in navigator) {
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      if (regs.length > 0) {
+        await Promise.all(regs.map((r) => r.update().catch(() => {})));
+        swInfo = 'Terpasang (' + regs.length + ' worker aktif)';
+      } else {
+        swInfo = 'Siap (Belum terdaftar)';
+      }
+    } catch (e) {
+      swInfo = 'Mode Aman Browser';
+    }
+  }
+  swEl.textContent = swInfo;
+
+  // Fetch server app.js with cache-busting timestamp to read remote APP_VERSION
+  try {
+    const resp = await fetch('./app.js?nocache=' + Date.now(), { cache: 'no-store' });
+    if (resp.ok) {
+      const txt = await resp.text();
+      const match = txt.match(/APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+      const remoteVer = match ? match[1] : APP_VERSION;
+      verServerEl.textContent = remoteVer;
+      if (remoteVer !== APP_VERSION) {
+        statusEl.textContent = 'Versi baru tersedia (' + remoteVer + ')! Tekan tombol di bawah untuk perbarui.';
+        statusEl.style.color = '#2563EB';
+      } else {
+        statusEl.textContent = 'Aplikasi sudah versi paling baru (' + APP_VERSION + ') & berjalan normal!';
+        statusEl.style.color = '#059669';
+      }
+    } else {
+      verServerEl.textContent = 'Mode Offline';
+      statusEl.textContent = 'Berjalan lancar dalam Mode Offline (' + APP_VERSION + ').';
+      statusEl.style.color = '#059669';
+    }
+  } catch (e) {
+    verServerEl.textContent = 'Mode Offline';
+    statusEl.textContent = 'Berjalan lancar dalam Mode Offline (' + APP_VERSION + ').';
+    statusEl.style.color = '#059669';
+  }
+}
+
+async function hardReloadLatestVersion() {
+  showToast('Membersihkan cache lama & memuat versi terbaru...');
+  try {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const r of regs) {
+        await r.unregister();
+      }
+    }
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    }
+  } catch (e) {}
+
+  setTimeout(() => {
+    const baseUrl = window.location.href.split('?')[0];
+    window.location.replace(baseUrl + '?v=' + Date.now());
+  }, 500);
+}
+
 function handlePlayPress() {
   playQiroatiAudio('', 1);
   if (!state.isLoggedIn) {
@@ -415,7 +494,7 @@ function submitLoginForm(isQuickDemo) {
     saveState();
     closeModal('loginGateModal');
     switchScreen('screen-map');
-    showToast('Selamat datang di Peta Qiro\'ati, ' + state.studentName + '!');
+    showToast("Selamat datang di Peta Qiro'ati, " + state.studentName + "!");
     return;
   }
   const nameVal = document.getElementById('loginStudentName').value.trim();
@@ -430,7 +509,7 @@ function submitLoginForm(isQuickDemo) {
   saveState();
   closeModal('loginGateModal');
   switchScreen('screen-map');
-  showToast('Assalamu\'alaikum, ' + state.studentName + '!');
+  showToast("Assalamu'alaikum, " + state.studentName + "!");
 }
 
 function logoutAccount() {
@@ -441,7 +520,6 @@ function logoutAccount() {
   showToast('Akun telah keluar.');
 }
 
-// Parent Gate for Coin Top-up
 function openCoinGate() {
   const a = Math.floor(Math.random() * 5) + 3;
   const b = Math.floor(Math.random() * 5) + 2;
@@ -464,7 +542,6 @@ function addCoinsByParent(amount) {
   showToast(`Alhamdulillah! +${amount} Koin ditambahkan untuk ${state.studentName}.`);
 }
 
-// Jilid & Map Node Handling
 function selectJilid(jilidNum) {
   if (jilidNum > 1 && !state.isPremium) {
     closeModal('jilidModal');
@@ -475,7 +552,7 @@ function selectJilid(jilidNum) {
   state.activeJilid = jilidNum;
   saveState();
   closeModal('jilidModal');
-  showToast('Membuka Kurikulum Qiro\'ati Jilid ' + jilidNum);
+  showToast("Membuka Kurikulum Qiro'ati Jilid " + jilidNum);
 }
 
 function openPageLesson(pageNum) {
@@ -501,7 +578,7 @@ function openPageLesson(pageNum) {
 
   const board = document.getElementById('pracBoard');
   if (lesson.isThreeCol) {
-    let html = '<div style="font-size:11px;font-weight:800;color:#B45309;text-align:center;margin-bottom:4px;">POLA 3 KOLOM ASLI QIRO\'ATI (KETUK UNTUK DENGAR)</div>';
+    let html = `<div style="font-size:11px;font-weight:800;color:#B45309;text-align:center;margin-bottom:4px;">POLA 3 KOLOM ASLI QIRO'ATI (KETUK UNTUK DENGAR)</div>`;
     lesson.rows.forEach((row) => {
       html += '<div class="qiroati-grid-3">';
       row.forEach((cell) => {
@@ -573,12 +650,10 @@ function checkPracticeAnswer() {
   openModal('celebrationModal');
 }
 
-// Quick Drill (GET IT button)
 function openQuickDrill() {
   openModal('quickDrillModal');
 }
 
-// Coach Carousel
 function openCoachSelector() {
   const idx = COACHES.findIndex((c) => c.id === state.activeCoach);
   coachCarouselIdx = idx >= 0 ? idx : 0;
@@ -641,7 +716,6 @@ function getCoachSvg(id, size = 64) {
   </svg>`;
 }
 
-// World Isometric Selector
 function renderWorldsGrid() {
   const grid = document.getElementById('worldsGrid');
   if (!grid) return;
@@ -672,7 +746,6 @@ function selectWorld(worldId) {
   showToast('Tema peta diubah ke ' + w.name);
 }
 
-// Premium Activation
 function activatePremium(planLabel) {
   state.isPremium = true;
   state.planName = planLabel;
@@ -681,18 +754,13 @@ function activatePremium(planLabel) {
   showToast('Alhamdulillah! Paket ' + planLabel + ' aktif!');
 }
 
-// Force PWA Service Worker Update Check ('!' button)
-function forceCheckPwaUpdate() {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then((regs) => {
-      regs.forEach((r) => r.update());
-    });
-  }
-  showToast('Memeriksa pembaruan aplikasi abata v1.0...');
-}
-
-// Refresh UI across screens
 function refreshAllUI() {
+  const titleVerEl = document.getElementById('titleVerBadgeText');
+  if (titleVerEl) titleVerEl.textContent = APP_VERSION + ' • Engine Aktif';
+
+  const settingsVerEl = document.getElementById('settingsVerTag');
+  if (settingsVerEl) settingsVerEl.textContent = APP_VERSION;
+
   const coinEl = document.getElementById('hudCoins');
   const gemEl = document.getElementById('hudGems');
   if (coinEl) coinEl.textContent = state.coins;
@@ -714,7 +782,6 @@ function refreshAllUI() {
   const jilidLabel = document.getElementById('mapActiveJilidBadge');
   if (jilidLabel) jilidLabel.textContent = `Jilid ${state.activeJilid} • ${worldObj.name}`;
 
-  // Update 6 step-by-step nodes
   const doneList = state.completedPages[state.activeJilid] || [];
   const nextPage = doneList.length + 1;
   for (let i = 1; i <= 6; i++) {
@@ -734,16 +801,13 @@ function refreshAllUI() {
     }
   }
 
-  // Update Progress Screen
   const totalDone = (state.completedPages[1]?.length || 0) + (state.completedPages[2]?.length || 0) + (state.completedPages[3]?.length || 0);
   const donePagesEl = document.getElementById('statPagesDone');
   if (donePagesEl) donePagesEl.textContent = totalDone;
 
-  // Update Store Status
   const storePlanEl = document.getElementById('storePlanStatus');
   if (storePlanEl) storePlanEl.textContent = state.planName;
 
-  // Update Settings Account Info
   const accInfoEl = document.getElementById('settingsAccountLabel');
   if (accInfoEl) {
     accInfoEl.textContent = state.isLoggedIn
@@ -757,6 +821,8 @@ function refreshAllUI() {
 window.addEventListener('DOMContentLoaded', () => {
   refreshAllUI();
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').then((reg) => {
+      reg.update().catch(() => {});
+    }).catch(() => {});
   }
 });

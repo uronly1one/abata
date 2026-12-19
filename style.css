@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ABATA — QIRO'ATI QUEST (STYLE.CSS v1.0)
+   ABATA — QIRO'ATI QUEST (STYLE.CSS v1.2)
    ========================================================================== */
 :root {
   --bg-cream: #FFFBEB;
@@ -52,7 +52,6 @@ html, body {
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
 }
 
-/* Screen switching & strict pointer-events isolation */
 .screen-view {
   position: absolute;
   inset: 0;
@@ -90,7 +89,6 @@ html, body {
   pointer-events: none !important;
 }
 
-/* Tactile 3D Buttons */
 .btn-3d {
   position: relative;
   z-index: 25;
@@ -126,18 +124,62 @@ html, body {
   transform: scale(0.92);
 }
 
-/* Title Screen */
 #screen-title {
   background: linear-gradient(180deg, #38BDF8 0%, #BAE6FD 48%, #FDE68A 78%, #F59E0B 100%);
   justify-content: space-between;
   align-items: center;
-  padding: 24px 18px 34px;
+  padding: 16px 18px 34px;
+}
+
+.title-top-bar {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ver-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 6px 12px;
+  color: #FFF;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #22C55E;
+  box-shadow: 0 0 8px #22C55E;
+}
+
+.btn-check-update-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #FFFBEB;
+  border: 2px solid #78350F;
+  border-radius: 999px;
+  padding: 6px 12px;
+  color: #78350F;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #78350F;
 }
 
 .title-logo-card {
   position: relative;
   z-index: 20;
-  margin-top: 28px;
+  margin-top: 8px;
   text-align: center;
 }
 
@@ -186,7 +228,6 @@ html, body {
   box-shadow: 0 8px 0 #78350F, 0 16px 28px rgba(0, 0, 0, 0.28);
 }
 
-/* Map Top Bar */
 .map-top-hud {
   position: sticky;
   top: 0;
@@ -240,7 +281,6 @@ html, body {
   cursor: pointer;
 }
 
-/* Map Nodes */
 .map-canvas-wrap {
   position: relative;
   width: 100%;
@@ -296,7 +336,6 @@ html, body {
   text-shadow: 0 2px 3px rgba(0, 0, 0, 0.65);
 }
 
-/* Floating GET IT button */
 .get-it-btn {
   position: absolute;
   right: 14px;
@@ -322,7 +361,6 @@ html, body {
   font-weight: 900;
 }
 
-/* 5 Wood Dock Buttons inside Map Screen */
 .map-wood-dock {
   position: relative;
   z-index: 45;
@@ -356,7 +394,6 @@ html, body {
   transform: translateY(-4px);
 }
 
-/* Qiro'ati 3-Column Comparison Card (Jilid 2) */
 .qiroati-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -387,7 +424,6 @@ html, body {
   color: #1E1B18;
 }
 
-/* Sub-screen Cards & Bars */
 .sub-header {
   display: flex;
   align-items: center;
@@ -408,7 +444,6 @@ html, body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
-/* Idle character animations */
 @keyframes floatIdle {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-7px); }

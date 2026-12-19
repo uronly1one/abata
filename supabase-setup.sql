@@ -1,9 +1,8 @@
 -- ============================================================================
--- ABATA — QIRO'ATI QUEST (SUPABASE DATABASE & RLS SETUP v1.0)
+-- ABATA — QIRO'ATI QUEST (SUPABASE DATABASE & RLS SETUP v1.2)
 -- Jalankan skrip ini di SQL Editor pada dashboard proyek Supabase Anda.
 -- ============================================================================
 
--- 1. Tabel Profil Orang Tua, Santri & Status Langganan
 CREATE TABLE IF NOT EXISTS public.abata_profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   parent_email TEXT,
@@ -22,10 +21,8 @@ CREATE TABLE IF NOT EXISTS public.abata_profiles (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 2. Aktifkan Row Level Security (RLS)
 ALTER TABLE public.abata_profiles ENABLE ROW LEVEL SECURITY;
 
--- 3. Kebijakan Keamanan (User hanya dapat membaca & mengubah profilnya sendiri)
 DROP POLICY IF EXISTS "Users can view own profile" ON public.abata_profiles;
 CREATE POLICY "Users can view own profile"
   ON public.abata_profiles
@@ -45,7 +42,6 @@ CREATE POLICY "Users can update own safe progress"
   USING (auth.uid() = id)
   WITH CHECK (auth.uid() = id);
 
--- 4. Trigger Otomatis saat User Baru Mendaftar di Supabase Auth
 CREATE OR REPLACE FUNCTION public.handle_new_abata_user()
 RETURNS TRIGGER AS $$
 BEGIN
