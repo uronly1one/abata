@@ -1,9 +1,10 @@
 /* ==========================================================================
-   ABATA — QIRO'ATI QUEST (APP.JS v1.2)
-   Kurikulum Qiro'ati Asli Jilid 1-3, Diagnostik Check Update, Hybrid State
+   ABATA — QIRO'ATI QUEST (APP.JS v1.3)
+   Kurikulum Qiro'ati Asli Jilid 1-3, Maskot Anak Menggemaskan (Kiko Kucing,
+   Buni Kelinci, Bintang Ceria), Diagnostik Check Update, Hybrid State
    ========================================================================== */
 
-const APP_VERSION = 'v1.2';
+const APP_VERSION = 'v1.3';
 const APP_BUILD_DATE = '2026-12-19';
 const STORAGE_KEY = 'abata_qiroati_state_v1';
 
@@ -13,9 +14,9 @@ const SUPABASE_CONFIG = {
 };
 
 const COACHES = [
-  { id: 'kiko', code: '#01', name: 'KIKO', trait: 'Teliti', color: '#74B743', bg: '#ECFCCB' },
-  { id: 'buni', code: '#02', name: 'BUNI', trait: 'Lembut', color: '#EC4899', bg: '#FCE7F3' },
-  { id: 'bintang', code: '#03', name: 'BINTANG', trait: 'Semangat', color: '#F59E0B', bg: '#FEF3C7' }
+  { id: 'kiko', code: '#01', name: 'KIKO', trait: 'Kucing Pintar', color: '#D97706', bg: '#FEF3C7' },
+  { id: 'buni', code: '#02', name: 'BUNI', trait: 'Kelinci Lembut', color: '#EC4899', bg: '#FCE7F3' },
+  { id: 'bintang', code: '#03', name: 'BINTANG', trait: 'Ceria', color: '#0284C7', bg: '#E0F2FE' }
 ];
 
 const WORLDS = [
@@ -405,7 +406,6 @@ async function openUpdateCheckModal() {
   statusEl.style.color = '#D97706';
   verServerEl.textContent = 'Memeriksa...';
 
-  // Check Service Worker status
   let swInfo = 'Standalone / Browser';
   if ('serviceWorker' in navigator) {
     try {
@@ -422,7 +422,6 @@ async function openUpdateCheckModal() {
   }
   swEl.textContent = swInfo;
 
-  // Fetch server app.js with cache-busting timestamp to read remote APP_VERSION
   try {
     const resp = await fetch('./app.js?nocache=' + Date.now(), { cache: 'no-store' });
     if (resp.ok) {
@@ -685,34 +684,100 @@ function confirmCoachSelection() {
   showToast('Teman Ngaji dipilih: ' + c.name + '!');
 }
 
+// ============================================================================
+// KARAKTER MASKOT ANAK YANG LUCU, RAMAH & MENGGEMASKAN (TANPA TANDUK/SETAN!)
+// ============================================================================
 function getCoachSvg(id, size = 64) {
+  // BUNI: Kelinci Putih-Pink Imut Bertelinga Panjang & Pita Lucu
   if (id === 'buni') {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" class="coach-anim pointer-events-none">
-      <ellipse cx="44" cy="28" rx="10" ry="24" fill="#F472B6" stroke="#1E1B18" stroke-width="3.5"/>
-      <ellipse cx="76" cy="28" rx="10" ry="24" fill="#F472B6" stroke="#1E1B18" stroke-width="3.5"/>
-      <circle cx="60" cy="70" r="36" fill="#F9A8D4" stroke="#1E1B18" stroke-width="3.5"/>
-      <circle cx="48" cy="66" r="4.5" fill="#1E1B18"/>
-      <circle cx="72" cy="66" r="4.5" fill="#1E1B18"/>
-      <ellipse cx="60" cy="76" rx="6" ry="4" fill="#EC4899"/>
-      <path d="M52 84 Q60 91 68 84" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round"/>
+    return `<svg width="${size}" height="${size}" viewBox="0 0 140 140" class="coach-anim pointer-events-none">
+      <!-- Telinga Kelinci Panjang Bulat -->
+      <rect x="40" y="10" width="20" height="48" rx="10" fill="#FFFFFF" stroke="#78350F" stroke-width="3.5"/>
+      <rect x="45" y="17" width="10" height="34" rx="5" fill="#FBCFE8"/>
+      <rect x="80" y="10" width="20" height="48" rx="10" fill="#FFFFFF" stroke="#78350F" stroke-width="3.5"/>
+      <rect x="85" y="17" width="10" height="34" rx="5" fill="#FBCFE8"/>
+      <!-- Pita Kecil di Telinga Kanan -->
+      <circle cx="96" cy="44" r="5" fill="#EC4899" stroke="#78350F" stroke-width="2"/>
+      <ellipse cx="89" cy="42" rx="6" ry="4" fill="#F472B6" stroke="#78350F" stroke-width="2"/>
+      <ellipse cx="103" cy="42" rx="6" ry="4" fill="#F472B6" stroke="#78350F" stroke-width="2"/>
+      <!-- Badan & Tangan Melambai -->
+      <ellipse cx="70" cy="116" rx="28" ry="20" fill="#F472B6" stroke="#78350F" stroke-width="3.5"/>
+      <circle cx="38" cy="112" r="9" fill="#FFFFFF" stroke="#78350F" stroke-width="3"/>
+      <circle cx="102" cy="112" r="9" fill="#FFFFFF" stroke="#78350F" stroke-width="3"/>
+      <!-- Kepala Bulat Gemoy -->
+      <ellipse cx="70" cy="78" rx="40" ry="34" fill="#FFFFFF" stroke="#78350F" stroke-width="3.5"/>
+      <!-- Pipi Merona -->
+      <ellipse cx="45" cy="84" rx="7" ry="4.5" fill="#F9A8D4" opacity="0.85"/>
+      <ellipse cx="95" cy="84" rx="7" ry="4.5" fill="#F9A8D4" opacity="0.85"/>
+      <!-- Mata Besar Berkilau -->
+      <circle cx="54" cy="73" r="6.5" fill="#1E1B18"/>
+      <circle cx="52" cy="71" r="2.4" fill="#FFFFFF"/>
+      <circle cx="86" cy="73" r="6.5" fill="#1E1B18"/>
+      <circle cx="84" cy="71" r="2.4" fill="#FFFFFF"/>
+      <!-- Hidung & Senyum Imut -->
+      <ellipse cx="70" cy="81" rx="5" ry="3.5" fill="#EC4899"/>
+      <path d="M62 88 Q70 95 78 88" fill="none" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
     </svg>`;
   }
+
+  // BINTANG: Bintang Emas Ceria Berpeci Putih Menggemaskan
   if (id === 'bintang') {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" class="coach-anim pointer-events-none">
-      <polygon points="60,12 74,42 106,46 82,68 88,100 60,84 32,100 38,68 14,46 46,42" fill="#FBBF24" stroke="#1E1B18" stroke-width="3.5" stroke-linejoin="round"/>
-      <circle cx="50" cy="58" r="4.5" fill="#1E1B18"/>
-      <circle cx="70" cy="58" r="4.5" fill="#1E1B18"/>
-      <path d="M52 68 Q60 76 68 68" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round"/>
+    return `<svg width="${size}" height="${size}" viewBox="0 0 140 140" class="coach-anim pointer-events-none">
+      <!-- Badan Kecil -->
+      <ellipse cx="70" cy="118" rx="26" ry="18" fill="#0284C7" stroke="#78350F" stroke-width="3.5"/>
+      <circle cx="38" cy="112" r="9" fill="#FDE047" stroke="#78350F" stroke-width="3"/>
+      <circle cx="102" cy="112" r="9" fill="#FDE047" stroke="#78350F" stroke-width="3"/>
+      <!-- Bentuk Bintang Membulat Ramah -->
+      <path d="M70 18 L85 48 L118 53 L94 76 L100 109 L70 93 L40 109 L46 76 L22 53 L55 48 Z"
+        fill="#FACC15" stroke="#78350F" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Peci Putih Lucu di Atas -->
+      <path d="M54 34 Q70 22 86 34 L84 44 Q70 40 56 44 Z" fill="#FFFFFF" stroke="#78350F" stroke-width="3"/>
+      <!-- Pipi Merona -->
+      <ellipse cx="50" cy="76" rx="6" ry="4" fill="#FB923C" opacity="0.7"/>
+      <ellipse cx="90" cy="76" rx="6" ry="4" fill="#FB923C" opacity="0.7"/>
+      <!-- Mata Berbinar -->
+      <circle cx="57" cy="66" r="6" fill="#1E1B18"/>
+      <circle cx="55" cy="64" r="2.2" fill="#FFFFFF"/>
+      <circle cx="83" cy="66" r="6" fill="#1E1B18"/>
+      <circle cx="81" cy="64" r="2.2" fill="#FFFFFF"/>
+      <!-- Senyum Lebar -->
+      <path d="M61 77 Q70 86 79 77" fill="none" stroke="#78350F" stroke-width="3.2" stroke-linecap="round"/>
     </svg>`;
   }
-  return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" class="coach-anim pointer-events-none">
-    <polygon points="28,44 36,16 54,36" fill="#84CC16" stroke="#1E1B18" stroke-width="3.5" stroke-linejoin="round"/>
-    <polygon points="92,44 84,16 66,36" fill="#84CC16" stroke="#1E1B18" stroke-width="3.5" stroke-linejoin="round"/>
-    <circle cx="60" cy="68" r="36" fill="#A3E635" stroke="#1E1B18" stroke-width="3.5"/>
-    <circle cx="48" cy="64" r="4.5" fill="#1E1B18"/>
-    <circle cx="72" cy="64" r="4.5" fill="#1E1B18"/>
-    <polygon points="55,73 65,73 60,79" fill="#1E1B18"/>
-    <path d="M51 83 Q60 90 69 83" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round"/>
+
+  // DEFAULT KIKO: Anak Kucing Oranye-Krem Bulat Gemoy Berpeci Putih (Ramah Anak!)
+  return `<svg width="${size}" height="${size}" viewBox="0 0 140 140" class="coach-anim pointer-events-none">
+    <!-- Telinga Kucing Bulat Imut (Bukan Tanduk!) -->
+    <path d="M30 56 C24 30, 44 22, 56 42 Z" fill="#F59E0B" stroke="#78350F" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M35 51 C32 36, 43 32, 50 43 Z" fill="#FDE68A"/>
+    <path d="M110 56 C116 30, 96 22, 84 42 Z" fill="#F59E0B" stroke="#78350F" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M105 51 C108 36, 97 32, 90 43 Z" fill="#FDE68A"/>
+    <!-- Badan Baju Koko Hijau Zamrud & Tangan Melambai -->
+    <ellipse cx="70" cy="117" rx="30" ry="20" fill="#10B981" stroke="#78350F" stroke-width="3.5"/>
+    <circle cx="36" cy="112" r="9.5" fill="#FDE68A" stroke="#78350F" stroke-width="3"/>
+    <circle cx="104" cy="112" r="9.5" fill="#FDE68A" stroke="#78350F" stroke-width="3"/>
+    <!-- Kepala Kucing Bulat Gemoy -->
+    <ellipse cx="70" cy="76" rx="42" ry="35" fill="#FBBF24" stroke="#78350F" stroke-width="3.5"/>
+    <!-- Peci Haji Putih Imut di Puncak Kepala -->
+    <path d="M52 43 Q70 31 88 43 L86 51 Q70 47 54 51 Z" fill="#FFFFFF" stroke="#78350F" stroke-width="3"/>
+    <!-- Area Moncong Krem Lembut -->
+    <ellipse cx="70" cy="85" rx="18" ry="13" fill="#FFFBEB"/>
+    <!-- Pipi Merona Pink -->
+    <ellipse cx="43" cy="81" rx="7.5" ry="4.5" fill="#F472B6" opacity="0.65"/>
+    <ellipse cx="97" cy="81" rx="7.5" ry="4.5" fill="#F472B6" opacity="0.65"/>
+    <!-- Kumis Kucing Halus -->
+    <line x1="26" y1="76" x2="38" y2="78" stroke="#78350F" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="26" y1="84" x2="38" y2="83" stroke="#78350F" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="114" y1="76" x2="102" y2="78" stroke="#78350F" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="114" y1="84" x2="102" y2="83" stroke="#78350F" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Mata Besar Bulat Berkilau -->
+    <circle cx="53" cy="70" r="7" fill="#1E1B18"/>
+    <circle cx="50.5" cy="67.5" r="2.6" fill="#FFFFFF"/>
+    <circle cx="87" cy="70" r="7" fill="#1E1B18"/>
+    <circle cx="84.5" cy="67.5" r="2.6" fill="#FFFFFF"/>
+    <!-- Hidung Pink Kecil & Mulut Tersenyum -->
+    <ellipse cx="70" cy="80" rx="5" ry="3.5" fill="#EC4899"/>
+    <path d="M61 86 Q65.5 92 70 86 Q74.5 92 79 86" fill="none" stroke="#78350F" stroke-width="2.8" stroke-linecap="round"/>
   </svg>`;
 }
 
@@ -766,8 +831,9 @@ function refreshAllUI() {
   if (coinEl) coinEl.textContent = state.coins;
   if (gemEl) gemEl.textContent = state.gems;
 
-  const titleMascot = document.getElementById('titleMascotSlot');
-  if (titleMascot) titleMascot.innerHTML = getCoachSvg(state.activeCoach, 74);
+  // Maskot lucu ukuran besar (172px) di belakang tombol MAIN!
+  const titleMascotBehind = document.getElementById('titleMascotBehindPlay');
+  if (titleMascotBehind) titleMascotBehind.innerHTML = getCoachSvg(state.activeCoach, 172);
 
   const dockCoachIcon = document.getElementById('dockCoachIcon');
   if (dockCoachIcon) dockCoachIcon.innerHTML = getCoachSvg(state.activeCoach, 24);

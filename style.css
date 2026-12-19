@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ABATA — QIRO'ATI QUEST (STYLE.CSS v1.2)
+   ABATA — QIRO'ATI QUEST (STYLE.CSS v1.3)
    ========================================================================== */
 :root {
   --bg-cream: #FFFBEB;
@@ -179,7 +179,7 @@ html, body {
 .title-logo-card {
   position: relative;
   z-index: 20;
-  margin-top: 8px;
+  margin-top: 12px;
   text-align: center;
 }
 
@@ -215,8 +215,31 @@ html, body {
   box-shadow: 0 4px 0 #334155;
 }
 
+/* Container tombol MAIN dengan Maskot Lucu Besar di Belakangnya */
+.title-play-stage {
+  position: relative;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 22px;
+  padding-top: 135px;
+}
+
+.title-mascot-behind {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.24));
+}
+
 .btn-play-main {
-  width: 240px;
+  position: relative;
+  z-index: 25;
+  width: 248px;
   padding: 16px 24px;
   border-radius: 22px;
   background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
@@ -445,10 +468,10 @@ html, body {
 }
 
 @keyframes floatIdle {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-7px); }
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
 }
 
 .coach-anim {
-  animation: floatIdle 2.6s ease-in-out infinite;
+  animation: floatIdle 2.8s ease-in-out infinite;
 }

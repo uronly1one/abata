@@ -1,5 +1,5 @@
 -- ============================================================================
--- ABATA — QIRO'ATI QUEST (SUPABASE DATABASE & RLS SETUP v1.2)
+-- ABATA — QIRO'ATI QUEST (SUPABASE DATABASE & RLS SETUP v1.3)
 -- Jalankan skrip ini di SQL Editor pada dashboard proyek Supabase Anda.
 -- ============================================================================
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abata-qiroati-v1.2';
+const CACHE_NAME = 'abata-qiroati-v1.3';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -33,7 +33,6 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Network-first strategy so code updates are fetched immediately when online
   event.respondWith(
     fetch(req)
       .then((res) => {
